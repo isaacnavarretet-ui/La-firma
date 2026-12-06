@@ -69,12 +69,12 @@
       }
       .wrap{ max-width:860px; margin:0 auto; padding:0 18px 56px; }
       /* ---------- Hero ---------- */
-      .hero{ background:linear-gradient(135deg,#12837a 0%, #0d6e68 55%, #0a5a55 100%); color:#f4fbf9; margin:0 -18px; padding:34px 18px 30px; text-align:center; }
+      .hero{ background:linear-gradient(135deg,#12837a 0%, #0d6e68 55%, #0a5a55 100%); color:#f4fbf9; margin:0 -18px; padding:34px 18px 30px; }
       .hero-in{ max-width:824px; margin:0 auto; }
       .firm{ font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#f0d48a; margin:0 0 10px; }
       .hero h1{ font-family:"Source Serif 4",Georgia,serif; font-size:clamp(1.9rem,5.4vw,2.7rem); line-height:1.12; margin:0 0 12px; font-weight:700; }
-      .hero p.lead{ font-size:1.06rem; color:#e3f1ed; margin:0 auto 14px; max-width:620px; }
-      .hero .note{ background:#b42318; border:2.5px solid #ff6b5e; border-radius:12px; padding:16px 18px; font-size:1.08rem; line-height:1.55; font-weight:600; color:#ffffff; max-width:620px; box-shadow:0 8px 24px rgba(180,35,24,.45); text-align:justify; margin:0 auto; }
+      .hero p.lead{ font-size:1.06rem; color:#e3f1ed; margin:0 0 14px; max-width:620px; }
+      .hero .note{ background:#b42318; border:2.5px solid #ff6b5e; border-radius:12px; padding:16px 18px; font-size:1.08rem; line-height:1.55; font-weight:600; color:#ffffff; max-width:620px; box-shadow:0 8px 24px rgba(180,35,24,.45); }
       .hero .note strong{ color:#ffffff; font-size:1.3rem; font-weight:800; }
       /* ---------- Cards & form ---------- */
       .card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:22px 20px; margin-top:22px; }
@@ -187,7 +187,7 @@
             <span>Abogados · Bucerías, Nayarit</span>
           </div>
         </div>
-        <a class="back-link sticky-back" href="../" aria-label="Volver a la página principal de La Firma">← Volver<span class="hide-sm">&nbsp;a La Firma</span></a>
+        <a class="back-link sticky-back" href="https://isaacnavarretet-ui.github.io/La-firma/" aria-label="Volver a la página principal de La Firma">← Volver<span class="hide-sm">&nbsp;a La Firma</span></a>
         <a class="sticky-wa" href="https://wa.me/523222171005" target="_blank" rel="noopener" aria-label="Escribir a La Firma por WhatsApp">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.03h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.6-.21-.21-.44-.18-.62-.18h-.53c-.19 0-.49.07-.75.36-.26.29-1 1-1 2.43s1.02 2.81 1.16 3c.15.19 2.01 3.07 4.87 4.3.68.3 1.21.47 1.63.61.68.22 1.31.19 1.8.11.55-.08 1.68-.68 2.14-1.32.46-.64.46-1.19.32-1.31-.14-.12-.25-.19-.49-.31z"/></svg>
           WhatsApp
@@ -334,6 +334,13 @@
           <div class="subtotal"><span>Subtotal — lo que ya es tuyo</span><span id="finiquitoTotal"></span></div>
         </div>
 
+        <div class="block" id="sdiBlock" style="display:none;">
+          <h3>🧮 Tu salario diario integrado (SDI)</h3>
+          <p class="sub">La indemnización no se calcula con tu sueldo diario simple, sino con el salario integrado: la ley suma a tu diario la parte diaria del aguinaldo y de la prima vacacional (artículo 84 de la Ley Federal del Trabajo). Las vacaciones en sí no se suman aparte, porque ya van pagadas dentro de tu sueldo diario; lo que se integra es la prima vacacional.</p>
+          <div id="sdiRows"></div>
+          <div class="subtotal"><span>Salario diario integrado (SDI)</span><span id="sdiTotal"></span></div>
+        </div>
+
         <div class="block goldb" id="indemnBlock" style="display:none;">
           <h3 id="indemnTitle"></h3>
           <p class="sub" id="indemnSub"></p>
@@ -379,7 +386,7 @@
       </section>
 
       <div class="back-bottom">
-        <a class="back-link" href="../" aria-label="Volver a la página principal de La Firma">← Volver a La Firma</a>
+        <a class="back-link" href="https://isaacnavarretet-ui.github.io/La-firma/" aria-label="Volver a la página principal de La Firma">← Volver a La Firma</a>
       </div>
 
       <footer>
@@ -475,15 +482,28 @@
         // Renuncia voluntaria con menos de 15 años: NO procede (queda en $0).
         var prima = primaProcede ? primaConTope : 0;
 
+        // Salario Diario Integrado (Art. 84 LFT): el salario se integra con la cuota diaria
+        // del aguinaldo (15 días / 365, Art. 87) y la cuota diaria de la prima vacacional
+        // (días de vacaciones del año de servicio en curso, Art. 76, x 25%, Art. 80, / 365).
+        // Las vacaciones en sí NO se suman aparte: ya van pagadas dentro del salario diario;
+        // lo que se integra es solo la prima vacacional.
+        var sdiVacDias = vacDaysForYear(completed+1);
+        var sdiAguinaldo = sd*15/365;
+        var sdiPrimaVac = sd*(sdiVacDias*0.25)/365;
+        var sdi = sd + sdiAguinaldo + sdiPrimaVac;
+
         // Indemnización: son dos vías distintas y excluyentes, NO se concatenan. Hay que elegir una:
         // - Despido injustificado (Art. 48): solo 3 meses (90 días) + prima. Sin 20 días por año,
         //   salvo los casos del Art. 49 (patrón eximido de reinstalar). Criterio Cuarta Sala SCJN, Amparo directo 2756/74.
         // - Rescisión por causa imputable al patrón (Arts. 51, 52 y 50): una sola indemnización del Art. 50:
         //   fracc. II, 20 días por cada año de servicios (fracción proporcional, salario diario real sin tope),
         //   y fracc. III, además, 3 meses de salario. Los 3 meses son parte del Art. 50, no un pago aparte del Art. 48.
-        var indemnizacion90 = (o.terminacion === "injustificado" || o.terminacion === "separacion_justificada") ? 90*sd : 0;
+        // Ambas vías se calculan sobre el Salario Diario Integrado (Art. 84), NO sobre el nominal.
+        // El aguinaldo proporcional, las vacaciones y la prima vacacional del finiquito siguen
+        // sobre el diario nominal, y la prima de antigüedad conserva su tope de 2 x SMG.
+        var indemnizacion90 = (o.terminacion === "injustificado" || o.terminacion === "separacion_justificada") ? 90*sdi : 0;
         var veinteDiasCant = completed*20 + fracDays/365*20;
-        var veinteDiasMonto = (o.terminacion === "separacion_justificada") ? veinteDiasCant * sd : 0;
+        var veinteDiasMonto = (o.terminacion === "separacion_justificada") ? veinteDiasCant * sdi : 0;
         var indemnizacion = indemnizacion90 + veinteDiasMonto;
 
         var finiquito = aguinaldo + vacaciones + primaVacacional;
@@ -493,7 +513,8 @@
         else total = finiquito + prima;
 
         return {
-          sd: sd, completed: completed, fracDays: fracDays, totalDaysService: totalDaysService, serviceYears: serviceYears,
+          sd: sd, sdi: sdi, sdiAguinaldo: sdiAguinaldo, sdiPrimaVac: sdiPrimaVac, sdiVacDias: sdiVacDias,
+          completed: completed, fracDays: fracDays, totalDaysService: totalDaysService, serviceYears: serviceYears,
           aguinaldo: aguinaldo, aguinaldoDias: aguinaldoDias, aguinaldoDiasBase: aguinaldoDiasBase,
           vacUltimo: vacUltimo, vacPropDias: vacPropDias, vacDias: vacDias, vacaciones: vacaciones, primaVacacional: primaVacacional,
           primaDias: primaDias, primaConTope: primaConTope, primaSinTope: primaSinTope, primaProcede: primaProcede, prima: prima, tiene15: tiene15,
@@ -508,12 +529,14 @@
                    terminacion:"injustificado", aguinaldoPagado:false, vacDeben:true, vacUltimoPagado:false };
         }
         var t1 = calcular(mk(2023,1,23, 2026,10,3, 7500)).total;
-        var t2 = calcular(mk(2025,5,19, 2026,10,3, 5500)).total;
+        var t2 = calcular(mk(2025,5,19, 2026,10,3, 5500));
         var t3 = calcular(mk(2024,8,21, 2026,10,3, 5000)).total;
-        console.log("Verificación La Firma:", t1.toFixed(2), t2.toFixed(2), t3.toFixed(2));
-        console.assert(Math.abs(t1-174643.43)<0.01, "Caso 1 no coincide");
-        console.assert(Math.abs(t2-106971.81)<0.01, "Caso 2 no coincide");
-        console.assert(Math.abs(t3-102583.11)<0.01, "Caso 3 no coincide");
+        console.log("Verificación La Firma:", t1.toFixed(2), t2.total.toFixed(2), t3.toFixed(2), "| SDI Hugo:", t2.sdi.toFixed(2), "| 90 días SDI Hugo:", t2.indemnizacion90.toFixed(2));
+        console.assert(Math.abs(t1-179795.10)<0.01, "Caso 1 no coincide");
+        console.assert(Math.abs(t2.total-110555.95)<0.01, "Caso 2 no coincide");
+        console.assert(Math.abs(t3-105929.49)<0.01, "Caso 3 no coincide");
+        console.assert(Math.abs(t2.sdi-825.54)<0.01, "SDI de Hugo no coincide");
+        console.assert(Math.abs(t2.indemnizacion90-74298.43)<0.01, "Indemnización de Hugo no coincide");
       })();
 
       // ---- UI ----
@@ -623,6 +646,26 @@
           primaAlert.style.display = "none";
         }
 
+        // Desglose del SDI (Art. 84): se muestra cuando hay indemnización por calcular
+        var sdiBlock = document.getElementById("sdiBlock");
+        if(terminacion === "injustificado" || terminacion === "separacion_justificada"){
+          sdiBlock.style.display = "block";
+          var srows = "";
+          srows += row("Tu sueldo por día (salario diario)",
+                       "Lo que ganabas por día, antes de integrar las demás percepciones.",
+                       "Salario diario", r.sd);
+          srows += row("Parte diaria del aguinaldo",
+                       "Son 15 días de aguinaldo al año, repartidos entre los 365 días del año.",
+                       "Artículo 87, Ley Federal del Trabajo", r.sdiAguinaldo);
+          srows += row("Parte diaria de la prima vacacional",
+                       "En tu año de servicio en curso te tocan " + r.sdiVacDias + " días de vacaciones; la prima es el 25% de esos días, repartido entre los 365 días del año.",
+                       "Prima vacacional — artículos 76 y 80, Ley Federal del Trabajo", r.sdiPrimaVac);
+          document.getElementById("sdiRows").innerHTML = srows;
+          document.getElementById("sdiTotal").textContent = money(r.sdi);
+        } else {
+          sdiBlock.style.display = "none";
+        }
+
         // Bloque 2
         var block = document.getElementById("indemnBlock");
         var irows = "";
@@ -631,9 +674,9 @@
           block.style.display = "block";
           document.getElementById("indemnTitle").textContent = "⚖️ Si tu despido fue sin motivo, puedes exigir esto además";
           document.getElementById("indemnSub").textContent = "Esto es lo que se reclama cuando el patrón te corre sin una causa válida: eliges reinstalación o esta indemnización de 3 meses. Es la parte que más se negocia o se demanda.";
-          irows += row("3 meses de salario (Art. 48)",
-                       "Son 90 días de tu sueldo por día: la indemnización que marca la ley cuando te despiden sin una causa válida.",
-                       "Indemnización constitucional — artículo 48, Ley Federal del Trabajo", r.indemnizacion);
+          irows += row("3 meses de salario integrado (Art. 48)",
+                       "Son 90 días de tu salario diario integrado (SDI): la indemnización que marca la ley cuando te despiden sin una causa válida.",
+                       "Indemnización constitucional — artículos 48 y 84, Ley Federal del Trabajo", r.indemnizacion);
           irows += row("Pago por tus años trabajados (prima de antigüedad)",
                        primaDetailBase + " Te toca porque fuiste separado de tu empleo: la ley lo paga independientemente de la justificación o injustificación del despido" + (r.tiene15 ? ", y además ya cumpliste 15 años o más de servicio" : "") + ".",
                        "Prima de antigüedad — artículos 162, fracción III, y 486, Ley Federal del Trabajo", r.prima);
@@ -644,11 +687,11 @@
           block.style.display = "block";
           document.getElementById("indemnTitle").textContent = "⚖️ Si te separaste porque el patrón no cumplió, te deben indemnizar";
           document.getElementById("indemnSub").textContent = "Si el patrón te bajó el sueldo, no te pagó, te maltrató o te puso en peligro, tú puedes separarte dentro de los 30 días siguientes a la causa (Arts. 51 y 52) y te deben indemnizar en los términos del Art. 50. Es una sola indemnización del Art. 50: los 3 meses ya van incluidos ahí, no se cobran dos veces.";
-          irows += row("3 meses de salario (Art. 50, fracc. III, no es otro pago aparte del Art. 48)",
-                       "Son 90 días de tu sueldo por día, como parte de la única indemnización del Art. 50.",
-                       "Indemnización — artículo 50, fracción III, Ley Federal del Trabajo", r.indemnizacion90);
+          irows += row("3 meses de salario integrado (Art. 50, fracc. III, no es otro pago aparte del Art. 48)",
+                       "Son 90 días de tu salario diario integrado (SDI), como parte de la única indemnización del Art. 50.",
+                       "Indemnización — artículos 50, fracción III, y 84, Ley Federal del Trabajo", r.indemnizacion90);
           irows += row("20 días por cada año trabajado (Art. 50, fracc. II)",
-                       "Son " + days2(r.veinteDiasCant) + " días en total por tus " + antigText + " de servicio (" + r.completed + (r.completed === 1 ? " año completo" : " años completos") + (r.fracDays > 0 ? " y la parte proporcional de " + r.fracDays + " días" : "") + "), calculados con tu sueldo diario real, sin tope.",
+                       "Son " + days2(r.veinteDiasCant) + " días en total por tus " + antigText + " de servicio (" + r.completed + (r.completed === 1 ? " año completo" : " años completos") + (r.fracDays > 0 ? " y la parte proporcional de " + r.fracDays + " días" : "") + "), calculados con tu salario diario integrado (SDI), sin tope.",
                        "Artículo 50, fracción II, Ley Federal del Trabajo", r.veinteDiasMonto);
           irows += row("Pago por tus años trabajados (prima de antigüedad)",
                        primaDetailBase + " Te toca porque te separaste por una causa justificada de tu parte (Art. 51).",
@@ -729,6 +772,13 @@
         lines.push("Mi último día: " + fmtDate(salida));
         lines.push("Antigüedad: " + antigText);
         lines.push("Me pagaban " + money(sueldoRaw) + " " + perText + " (" + money(r.sd) + " por día)");
+        if(terminacion === "injustificado" || terminacion === "separacion_justificada"){
+          lines.push("Salario diario integrado (Art. 84 LFT): " + money(r.sdi) + " por día");
+          lines.push(" - Sueldo diario: " + money(r.sd));
+          lines.push(" - Parte diaria del aguinaldo: " + money(r.sdiAguinaldo));
+          lines.push(" - Parte diaria de la prima vacacional: " + money(r.sdiPrimaVac));
+          lines.push("La indemnización se calculó sobre el salario diario integrado.");
+        }
         lines.push("Cómo terminó: " + termText);
         if(ultimasVacVal && vacDeben) lines.push("Últimas vacaciones que tomé: " + fmtDate(parseDate(ultimasVacVal)));
         lines.push("");
