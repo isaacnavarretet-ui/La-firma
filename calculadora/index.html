@@ -69,12 +69,12 @@
       }
       .wrap{ max-width:860px; margin:0 auto; padding:0 18px 56px; }
       /* ---------- Hero ---------- */
-      .hero{ background:linear-gradient(135deg,#12837a 0%, #0d6e68 55%, #0a5a55 100%); color:#f4fbf9; margin:0 -18px; padding:34px 18px 30px; text-align:center; }
+      .hero{ background:linear-gradient(135deg,#12837a 0%, #0d6e68 55%, #0a5a55 100%); color:#f4fbf9; margin:0 -18px; padding:34px 18px 30px; }
       .hero-in{ max-width:824px; margin:0 auto; }
       .firm{ font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#f0d48a; margin:0 0 10px; }
       .hero h1{ font-family:"Source Serif 4",Georgia,serif; font-size:clamp(1.9rem,5.4vw,2.7rem); line-height:1.12; margin:0 0 12px; font-weight:700; }
-      .hero p.lead{ font-size:1.06rem; color:#e3f1ed; margin:0 auto 14px; max-width:620px; }
-      .hero .note{ background:#b42318; border:2.5px solid #ff6b5e; border-radius:12px; padding:16px 18px; font-size:1.08rem; line-height:1.55; font-weight:600; color:#ffffff; max-width:620px; box-shadow:0 8px 24px rgba(180,35,24,.45); text-align:justify; margin:0 auto; }
+      .hero p.lead{ font-size:1.06rem; color:#e3f1ed; margin:0 0 14px; max-width:620px; }
+      .hero .note{ background:#b42318; border:2.5px solid #ff6b5e; border-radius:12px; padding:16px 18px; font-size:1.08rem; line-height:1.55; font-weight:600; color:#ffffff; max-width:620px; box-shadow:0 8px 24px rgba(180,35,24,.45); }
       .hero .note strong{ color:#ffffff; font-size:1.3rem; font-weight:800; }
       /* ---------- Cards & form ---------- */
       .card{ background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:22px 20px; margin-top:22px; }
@@ -131,12 +131,24 @@
       #results{ display:none; margin-top:26px; }
       #results h2{ font-family:"Source Serif 4",Georgia,serif; font-size:1.5rem; margin:0 0 4px; }
       .summary-line{ color:var(--ink2); font-size:.95rem; margin:0 0 6px; }
-      #results p, #results .row .what span, .fineprint{ text-align:justify !important; }
       .block{ border-radius:14px; padding:20px; margin-top:16px; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow); }
       .block.green{ border-top:5px solid var(--green); }
       .block.goldb{ border-top:5px solid var(--gold); }
       .block h3{ margin:0 0 2px; font-size:1.12rem; }
       .block .sub{ color:var(--ink2); font-size:.9rem; margin:0 0 12px; }
+      /* SDI colapsable: solo se ve el total; el desglose se abre a petición */
+      .sdi-block{ padding:0; overflow:hidden; }
+      .sdi-toggle{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:14px; background:transparent; border:0; padding:16px 20px; cursor:pointer; font:inherit; color:var(--ink); text-align:left; }
+      .sdi-toggle-main{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; min-width:0; }
+      .sdi-toggle-title{ font-weight:700; font-size:1.02rem; line-height:1.35; }
+      .sdi-toggle-title strong{ font-weight:800; white-space:nowrap; }
+      .sdi-toggle-hint{ font-size:.9rem; color:var(--navy); font-weight:700; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+      .sdi-chevron{ flex:0 0 auto; color:var(--navy); font-size:1.15rem; line-height:1; transition:transform .2s ease; }
+      .sdi-toggle[aria-expanded="true"] .sdi-chevron{ transform:rotate(180deg); }
+      .sdi-toggle:focus-visible{ outline:2px solid var(--gold); outline-offset:-2px; }
+      @media (prefers-reduced-motion: reduce){ .sdi-chevron{ transition:none; } }
+      .sdi-details{ padding:4px 20px 20px; border-top:1px solid var(--line); }
+      .sdi-details h3{ margin-top:14px; }
       .row{ display:flex; justify-content:space-between; gap:14px; padding:11px 0; border-top:1px solid var(--line); }
       .row:first-of-type{ border-top:0; }
       .row .what b{ display:block; font-size:.99rem; }
@@ -335,11 +347,20 @@
           <div class="subtotal"><span>Subtotal — lo que ya es tuyo</span><span id="finiquitoTotal"></span></div>
         </div>
 
-        <div class="block" id="sdiBlock" style="display:none;">
-          <h3>🧮 Tu salario diario integrado (SDI)</h3>
-          <p class="sub">La indemnización no se calcula con tu sueldo diario simple, sino con el salario integrado: la ley suma a tu diario la parte diaria del aguinaldo y de la prima vacacional (artículo 84 de la Ley Federal del Trabajo). Las vacaciones en sí no se suman aparte, porque ya van pagadas dentro de tu sueldo diario; lo que se integra es la prima vacacional.</p>
-          <div id="sdiRows"></div>
-          <div class="subtotal"><span>Salario diario integrado (SDI)</span><span id="sdiTotal"></span></div>
+        <div class="block sdi-block" id="sdiBlock" style="display:none;">
+          <button type="button" class="sdi-toggle" id="sdiToggle" aria-expanded="false" aria-controls="sdiDetails">
+            <span class="sdi-toggle-main">
+              <span class="sdi-toggle-title">Tu salario diario integrado: <strong id="sdiSummaryAmount"></strong></span>
+              <span class="sdi-toggle-hint" id="sdiToggleHint">Ver cómo se calcula</span>
+            </span>
+            <span class="sdi-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="sdi-details" id="sdiDetails" hidden>
+            <h3>🧮 Tu salario diario integrado (SDI)</h3>
+            <p class="sub">La indemnización no se calcula con tu sueldo diario simple, sino con el salario integrado: la ley suma a tu diario la parte diaria del aguinaldo y de la prima vacacional (artículo 84 de la Ley Federal del Trabajo). Las vacaciones en sí no se suman aparte, porque ya van pagadas dentro de tu sueldo diario; lo que se integra es la prima vacacional.</p>
+            <div id="sdiRows"></div>
+            <div class="subtotal"><span>Salario diario integrado (SDI)</span><span id="sdiTotal"></span></div>
+          </div>
         </div>
 
         <div class="block goldb" id="indemnBlock" style="display:none;">
@@ -574,6 +595,19 @@
       for(var i=0;i<vacDebenRadios.length;i++) vacDebenRadios[i].addEventListener("change", toggleVac);
       toggleVac();
 
+      // SDI colapsable: cerrado por defecto, se abre solo si el cliente quiere ver el detalle
+      var sdiToggle = document.getElementById("sdiToggle");
+      var sdiDetails = document.getElementById("sdiDetails");
+      var sdiToggleHint = document.getElementById("sdiToggleHint");
+      function setSdiExpanded(expanded){
+        sdiDetails.hidden = !expanded;
+        sdiToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+        sdiToggleHint.textContent = expanded ? "Ocultar detalle" : "Ver cómo se calcula";
+      }
+      sdiToggle.addEventListener("click", function(){
+        setSdiExpanded(sdiDetails.hidden);
+      });
+
       var lastText = "";
 
       form.addEventListener("submit", function(ev){
@@ -663,6 +697,8 @@
                        "Prima vacacional — artículos 76 y 80, Ley Federal del Trabajo", r.sdiPrimaVac);
           document.getElementById("sdiRows").innerHTML = srows;
           document.getElementById("sdiTotal").textContent = money(r.sdi);
+          document.getElementById("sdiSummaryAmount").textContent = money(r.sdi);
+          setSdiExpanded(false);
         } else {
           sdiBlock.style.display = "none";
         }
