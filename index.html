@@ -95,7 +95,14 @@
         background: none; border: 0; cursor: pointer; border-radius: 6px;
       }
       .topbar nav a:hover, .topbar nav button:hover { color: var(--ink); }
-      .topbar nav a.nav-inm { color: var(--teal); }
+      .topbar nav a.nav-inm {
+        color: var(--teal); font-weight: 700;
+        border: 1.5px solid var(--teal); border-radius: 999px;
+        padding: 8px 14px; min-height: 40px; margin-left: 4px;
+      }
+      .topbar nav a.nav-inm:hover { background: var(--teal); color: #fff; }
+      /* Reorden 11-dic-2026: hero con 2 caminos */
+      .paths { grid-template-columns: repeat(2, 1fr); }
       .topbar nav a.fb-link { color: #1877f2; padding: 10px 8px; }
       .topbar nav a.fb-link:hover { color: #0f5fd0; }
       .topbar nav a.fb-link svg { display: block; }
@@ -374,7 +381,7 @@
         <nav aria-label="Principal">
           <a class="nav-calc" href="calculadora/">Calculadora de prestaciones</a>
           <a class="nav-inm" href="#inm">INM Procedures</a>
-          <button type="button" id="navAreas" aria-expanded="false" aria-controls="areas">Áreas</button>
+          <a href="#areas">Áreas</a>
           <a href="#equipo">Equipo</a>
           <a href="#contacto">Contacto</a>
           <a class="fb-link" href="https://www.facebook.com/profile.php?id=61596217485747" target="_blank" rel="noopener" aria-label="La Firma en Facebook">
@@ -399,23 +406,11 @@
           <div class="path path-help">
             <div class="kicker">Asesoría legal</div>
             <h2>¿Necesitas ayuda?</h2>
-            <p>Cuéntanos tu situación. Toca el botón y se muestran nuestras áreas de litigio.</p>
+            <p>Divorcios, despidos, contratos, defensa penal y más. Elige tu área y escríbenos.</p>
             <div class="cta">
-              <button type="button" class="btn btn-dark" id="btnAreas" aria-expanded="false" aria-controls="areas">
-                Explica tu situación <span class="chev" aria-hidden="true">▾</span>
-              </button>
+              <a class="btn btn-dark" href="#areas">Ver áreas <span class="chev" aria-hidden="true">▾</span></a>
             </div>
             <div class="hint">Sin compromiso. Te orientamos por WhatsApp.</div>
-          </div>
-
-          <div class="path path-inm">
-            <div class="kicker">For foreigners in Mexico</div>
-            <h2>INM Procedures</h2>
-            <p>Residency, regularization and family unity.</p>
-            <div class="cta">
-              <a class="btn btn-gold" href="#inm">Procedimientos ante el INM</a>
-            </div>
-            <div class="hint">Immigration lawyer</div>
           </div>
 
           <div class="path path-calc">
@@ -430,7 +425,7 @@
       </div>
 
       <!-- ======= Áreas de litigio (se abren con el botón) ======= -->
-      <section class="block wrap" id="areas" hidden aria-label="Áreas de litigio">
+      <section class="block wrap" id="areas" aria-label="Áreas de litigio">
         <div class="sec-head">
           <div class="kicker">Cuéntanos tu situación</div>
           <h2>Áreas de litigio</h2>
