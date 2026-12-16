@@ -143,10 +143,24 @@
       .path p { font-size: 16px; }
       .path .cta { margin-top: auto; padding-top: 10px; width: 100%; }
 
-      .path-help { background: var(--bg-soft); border: 1px solid var(--line); }
-      .path-help .kicker { color: var(--gold-strong); }
+      .path-help {
+        background:
+          radial-gradient(circle at 50% -12%, rgba(233, 201, 121, 0.95), rgba(233, 201, 121, 0.28) 30%, transparent 58%),
+          linear-gradient(160deg, #10233b, #07111f 74%);
+        color: #fff;
+        border: 1px solid rgba(233, 201, 121, 0.45);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .help-beam {
+        width: 58px; height: 58px; margin: 2px auto 2px;
+        border-radius: 50%; display: grid; place-items: center;
+        background: rgba(233, 201, 121, 0.16);
+        border: 1px solid rgba(233, 201, 121, 0.55);
+      }
+      .path-help .kicker { color: #e9c979; }
       .path-help h2 { font-size: clamp(32px, 4.6vw, 42px); }
-      .path-help p { color: var(--ink-soft); }
+      .path-help p { color: #dbe7f5; }
 
       .path-inm {
         background: var(--teal); color: var(--teal-ink);
@@ -172,7 +186,7 @@
       @media (prefers-reduced-motion: reduce) { .btn .chev { transition: none; } }
 
       .hint { font-size: 13.5px; text-align: center; }
-      .path-help .hint { color: var(--ink-soft); }
+      .path-help .hint { color: rgba(219, 231, 245, 0.88); }
       .path-inm .hint { color: var(--teal-soft); }
 
       .path-calc { background: var(--card); border: 2px solid #b3261e; border-top: 12px solid #b3261e; box-shadow: var(--shadow); }
@@ -414,13 +428,14 @@
           </div>
 
           <div class="path path-help">
+            <span class="help-beam" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#e9c979" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 21h6"/><path d="M10 21l1-9h2l1 9"/><path d="M12 12V8"/><path d="M8.5 8h7"/><circle cx="12" cy="5.5" r="1.6" fill="#e9c979" stroke="none"/><path d="M4 4l4 2M20 4l-4 2M3 9h4M17 9h4"/></svg></span>
             <div class="kicker">Asesoría legal</div>
-            <h2>¿Necesitas ayuda?</h2>
-            <p>Divorcios, despidos, contratos, defensa penal y más. Elige tu área y escríbenos.</p>
+            <h2>¿No sabes por dónde empezar?</h2>
+            <p>Cuando un problema legal se ve oscuro, te ayudamos a ver el camino con claridad.</p>
             <div class="cta">
-              <a class="btn btn-dark" href="#areas">Ver áreas <span class="chev" aria-hidden="true">▾</span></a>
+              <a class="btn btn-gold" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20legal.%20%C2%BFMe%20pueden%20orientar%3F" target="_blank" rel="noopener">Cuéntanos tu caso</a>
             </div>
-            <div class="hint">Sin compromiso. Te orientamos por WhatsApp.</div>
+            <div class="hint">Divorcios, despidos, contratos, defensa penal y más.</div>
           </div>
 
           <div class="path path-calc">
