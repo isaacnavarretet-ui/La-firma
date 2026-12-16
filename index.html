@@ -101,8 +101,8 @@
         padding: 8px 14px; min-height: 40px; margin-left: 4px;
       }
       .topbar nav a.nav-inm:hover { background: var(--teal); color: #fff; }
-      /* Reorden 11-dic-2026: hero con 2 caminos */
-      .paths { grid-template-columns: repeat(2, 1fr); }
+      /* INM al principio: hero con 3 caminos */
+      .paths { grid-template-columns: repeat(3, 1fr); }
       .topbar nav a.fb-link { color: #1877f2; padding: 10px 8px; }
       .topbar nav a.fb-link:hover { color: #0f5fd0; }
       .topbar nav a.fb-link svg { display: block; }
@@ -379,8 +379,8 @@
           <div class="topbar-name">La Firma <span>·</span> Abogados</div>
         </div>
         <nav aria-label="Principal">
-          <a class="nav-calc" href="calculadora/">Calculadora de prestaciones</a>
           <a class="nav-inm" href="#inm">INM Procedures</a>
+          <a class="nav-calc" href="calculadora/">Calculadora de prestaciones</a>
           <a href="#areas">Áreas</a>
           <a href="#equipo">Equipo</a>
           <a href="#contacto">Contacto</a>
@@ -401,8 +401,18 @@
         </div>
         <p class="hero-line"><strong>Despacho de litigio en Bucerías</strong>, Bahía de Banderas, Nayarit.</p>
 
-        <!-- ======= Dos caminos, nada más ======= -->
+        <!-- ======= Tres caminos: INM primero ======= -->
         <div class="paths">
+          <div class="path path-inm">
+            <div class="kicker">For foreigners in Mexico</div>
+            <h2>INM Procedures</h2>
+            <p>Residency, regularization and family unity.</p>
+            <div class="cta">
+              <a class="btn btn-gold" href="#inm">Procedimientos ante el INM</a>
+            </div>
+            <div class="hint">Immigration lawyer</div>
+          </div>
+
           <div class="path path-help">
             <div class="kicker">Asesoría legal</div>
             <h2>¿Necesitas ayuda?</h2>
@@ -423,59 +433,6 @@
           </div>
         </div>
       </div>
-
-      <!-- ======= Áreas de litigio (se abren con el botón) ======= -->
-      <section class="block wrap" id="areas" aria-label="Áreas de litigio">
-        <div class="sec-head">
-          <div class="kicker">Cuéntanos tu situación</div>
-          <h2>Áreas de litigio</h2>
-          <p>Elige un área y escríbenos directo por WhatsApp.</p>
-        </div>
-        <div class="areas-grid">
-          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20materia%20civil." target="_blank" rel="noopener">
-            <h3>Civil</h3>
-            <p>Contratos, daños y juicios civiles.</p>
-            <span class="go">Escribir por WhatsApp →</span>
-          </a>
-          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20materia%20familiar." target="_blank" rel="noopener">
-            <h3>Familiar</h3>
-            <p>Divorcios, custodia y pensión alimenticia.</p>
-            <span class="go">Escribir por WhatsApp →</span>
-          </a>
-          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20materia%20laboral." target="_blank" rel="noopener">
-            <h3>Laboral</h3>
-            <p>¿Te despidieron? Revisamos tus prestaciones.</p>
-            <span class="go">Escribir por WhatsApp →</span>
-          </a>
-          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20materia%20mercantil." target="_blank" rel="noopener">
-            <h3>Mercantil</h3>
-            <p>Cobros, sociedades y contratos mercantiles.</p>
-            <span class="go">Escribir por WhatsApp →</span>
-          </a>
-          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20materia%20penal." target="_blank" rel="noopener">
-            <h3>Penal</h3>
-            <p>Defensa y asesoría en materia penal.</p>
-            <span class="go">Escribir por WhatsApp →</span>
-          </a>
-          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20materia%20agraria." target="_blank" rel="noopener">
-            <h3>Agrario</h3>
-            <p>Tierras ejidales y conflictos agrarios.</p>
-            <span class="go">Escribir por WhatsApp →</span>
-          </a>
-        </div>
-        <div class="areas-extra">
-          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20ayuda%20con%20un%20tr%C3%A1mite%20administrativo." target="_blank" rel="noopener">
-            <h3>Trámites administrativos</h3>
-            <p>Licencias de construcción y de funcionamiento, regularización de vehículos y notificaciones.</p>
-            <span class="go">Escribir por WhatsApp →</span>
-          </a>
-          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20sobre%20un%20tr%C3%A1mite%20notarial%20o%20una%20compraventa." target="_blank" rel="noopener">
-            <h3>Notarial y bienes raíces</h3>
-            <p>Testamentos, compraventas y escrituraciones.</p>
-            <span class="go">Escribir por WhatsApp →</span>
-          </a>
-        </div>
-      </section>
 
       <!-- ======= INM: menú plegable, cerrado por defecto ======= -->
       <section class="block wrap" id="inm" aria-label="Procedimientos ante el INM">
@@ -527,6 +484,59 @@
             <figcaption>La fachada del despacho, en José María Morelos 2A, Bucerías</figcaption>
           </figure>
         </div>
+        </div>
+      </section>
+
+      <!-- ======= Áreas de litigio (se abren con el botón) ======= -->
+      <section class="block wrap" id="areas" aria-label="Áreas de litigio">
+        <div class="sec-head">
+          <div class="kicker">Cuéntanos tu situación</div>
+          <h2>Áreas de litigio</h2>
+          <p>Elige un área y escríbenos directo por WhatsApp.</p>
+        </div>
+        <div class="areas-grid">
+          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20materia%20civil." target="_blank" rel="noopener">
+            <h3>Civil</h3>
+            <p>Contratos, daños y juicios civiles.</p>
+            <span class="go">Escribir por WhatsApp →</span>
+          </a>
+          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20materia%20familiar." target="_blank" rel="noopener">
+            <h3>Familiar</h3>
+            <p>Divorcios, custodia y pensión alimenticia.</p>
+            <span class="go">Escribir por WhatsApp →</span>
+          </a>
+          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20materia%20laboral." target="_blank" rel="noopener">
+            <h3>Laboral</h3>
+            <p>¿Te despidieron? Revisamos tus prestaciones.</p>
+            <span class="go">Escribir por WhatsApp →</span>
+          </a>
+          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20materia%20mercantil." target="_blank" rel="noopener">
+            <h3>Mercantil</h3>
+            <p>Cobros, sociedades y contratos mercantiles.</p>
+            <span class="go">Escribir por WhatsApp →</span>
+          </a>
+          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20materia%20penal." target="_blank" rel="noopener">
+            <h3>Penal</h3>
+            <p>Defensa y asesoría en materia penal.</p>
+            <span class="go">Escribir por WhatsApp →</span>
+          </a>
+          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20materia%20agraria." target="_blank" rel="noopener">
+            <h3>Agrario</h3>
+            <p>Tierras ejidales y conflictos agrarios.</p>
+            <span class="go">Escribir por WhatsApp →</span>
+          </a>
+        </div>
+        <div class="areas-extra">
+          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20ayuda%20con%20un%20tr%C3%A1mite%20administrativo." target="_blank" rel="noopener">
+            <h3>Trámites administrativos</h3>
+            <p>Licencias de construcción y de funcionamiento, regularización de vehículos y notificaciones.</p>
+            <span class="go">Escribir por WhatsApp →</span>
+          </a>
+          <a class="area" href="https://wa.me/523222171005?text=Hola%2C%20necesito%20asesor%C3%ADa%20sobre%20un%20tr%C3%A1mite%20notarial%20o%20una%20compraventa." target="_blank" rel="noopener">
+            <h3>Notarial y bienes raíces</h3>
+            <p>Testamentos, compraventas y escrituraciones.</p>
+            <span class="go">Escribir por WhatsApp →</span>
+          </a>
         </div>
       </section>
 
